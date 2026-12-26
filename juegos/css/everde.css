@@ -1,0 +1,323 @@
+ body {
+          	background-color: #FAFAFA;
+            }
+a:link {
+    color: #4B610B;
+	}
+a:visited {
+    color: #688A08;
+	}
+.boton_1{
+    width: 100%;
+    text-decoration: none;
+    padding-left: 1%;
+    padding-right: 1%;
+	font-family: helvetica;
+    font-weight: bold;
+    font-size: 100%;
+    font-style: italic;
+    color: #665b48;
+    background-color: #ECF8E0;
+    border-radius: 15px;
+    border: 3px double;
+  }
+ .boton_1:hover{
+    opacity: 0.9;
+    text-decoration: none;
+  }
+ .parrafo {
+    width: 100%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+	border: 2px;
+	border-style: solid;
+    border-color:#688A08; 
+	text-align:center; 
+    font-family: Comic Sans MS, sans-serif;
+	background: #E6E6E6; 
+	color: #665b48;
+	position: relative;
+     }  
+.parrafo0 {
+	width: 99%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center; 
+	color: #665b48;
+	position: relative;
+}
+ .parrafo1{
+	width: 80%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 120%;
+    color: #688A08;
+	position: relative;
+     }  
+.parrafo2{
+	width: 100%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 105%;
+    color: #298A08;
+	position: relative;
+     }   
+.parrafo3 {
+	width: 95%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+	font-weight: bold;
+    text-align:justify;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 115%;
+    color: #D2691E;
+	position: relative;
+     }  
+.parrafo33{
+	position: relative;
+    -webkit-animation: animacion 5s; /* Chrome, Safari, Opera */
+    animation: animacion 5s;
+	-webkit-animation-iteration-count: infinite;
+	animation-iteration-count: infinite;
+
+}
+
+/* Chrome, Safari, Opera */
+@-webkit-keyframes animacion {
+    0%   { text-shadow: 10px 10px 10px #FF0000;font-size:15px}
+    25%  {text-shadow: 5px 5px 5px #00FF00;}
+    50%  {text-shadow: 10px 10px 10px #E1F5A9; }
+    100% { text-shadow: 20px 20px 20px #688A08;font-size:15px}
+
+}
+
+/* Sintaxis estandar */
+@keyframes animacion {
+    0%   { text-shadow: 10px 10px 10px #FF0000;font-size:15px}
+    25%  {text-shadow: 5px 5px 5px #00FF00;}
+    50%  {text-shadow: 10px 10px 10px #E1F5A9; }
+    100% { text-shadow: 20px 20px 20px #688A08;font-size:15px}
+   }
+
+#miIMG:hover{
+
+-webkit-transform: translate(30px,20px);
+-moz-transform: translate(30px,20px);
+
+-webkit-transform: rotate(-100deg);
+-moz-transform: rotate(-100deg);
+
+-webkit-transform: skew(30deg,30deg);
+-moz-transform: skew(30deg,305deg);
+
+-moz-transition:  -moz-transform 5s;
+-webkit-transition:  -webkit-transform 5s;
+}
+	 
+.parrafo4 {
+	width: 100%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 80%;
+    color: #D2691E;
+	position: relative;
+     }   	 		
+.parrafo5 {
+	width: 95%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:Left;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 95%;
+    color: #8B0000;
+	position: relative;
+     }   
+.parrafo6 {
+	width: 90%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+	text-align:justify;
+	font-weight: bold;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 100%;	
+	color: #663300;
+	position: relative;
+ }	 
+.parrafo7 {
+	width: 80%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 90%;
+    color: #663300;
+	position: relative;
+     }
+.parrafo8 { /*Contenido del Mapa del Sitio*/
+	width: 55%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:Justify;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 95%;
+    color: #08734C;
+	position: relative;
+     }	 
+.parrafo44 {
+	width: 80%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:Left;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 95%;
+    color: #8B0000;
+	position: relative;
+     }
+.parrafo55 {
+	width: 75%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:Left;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 95%;
+    color: #8B0000;
+	position: relative;
+     }   	 
+.parrafo77 {
+	  width: 80%;
+    height: auto;
+     margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+     font-size: 120%;
+	 font-family: Comic Sans MS, sans-serif;
+     color: #665b48;
+     }
+
+hr { 
+     border: 1px solid #86B404;
+	 height: 2px;
+	 width: 50%;
+	 border-radius: 40px;
+	 background: #21610B;
+		 }
+.hr0 { 
+     border: 1px solid #86B404;
+	 height: 1px;
+	 width: 25%;
+                margin-right:auto;
+                margin-left:auto;   
+               text-align:center;
+	 border-radius: 40px;
+	 
+		 }
+h1 {
+	padding-top: 1%;
+	padding-bottom: 1%;
+	width: 100%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: "Comic Sans MS", sans-serif;
+    font-size: 120%;
+	color: #FAFAFA;
+	Border: 2;
+	border-style: solid;
+    border-color: #ECF8E0; 
+	background:#4B610B; 
+	position: relative; 
+    
+} 
+img {
+	max-width: 100%;
+	height: auto;
+    border-radius: 40px;   
+}	   
+header {
+	margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+	font-weight: bold;
+	font-family: "Comic Sans MS", sans-serif;
+    font-size: 110%;
+	color: #808000;
+	position: relative;
+}
+
+Section {
+	width: 50%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 80%;
+	color: #663300;
+	position: relative;
+}
+Aside {
+	width: 95%;
+   /* height: auto; */
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, sans-serif;
+    font-size: 110%;
+	color: #173B0B;
+	position: relative;
+}
+Nav {
+	color: #7A5B1E;
+	}
+address{
+    width: 100%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, cursive, sans-serif;
+    font-size: 95%;
+	border: 2;
+	border-style: solid;
+    border-color: #688A08;
+    
+	position: relative;
+    background:#ECF6CE;
+}
+footer {
+     width: 100%;
+    height: auto;
+    margin-right:auto;
+    margin-left:auto;
+    text-align:center;
+    font-family: Comic Sans MS, sans-serif;
+	font-size: 80%;
+    Border: 2;
+	border-style: solid;
+    border-color: #688A08;
+    
+	position: relative;
+    background:#ECF6CE;
+}
+href {
+	color: #173B0B;
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ES">
+  <head>
+    <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
+    <meta name="author" content="CAPC" />
+    <meta name="keywords" content="Conhispro, CONHISPRO, conhispro,  programaci&oacute;n Web, Juegos" />
+    <meta name="description" content=" Ciencia de datos, Herramientas para historiadores, Científicos y
+                   Humanistas" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="shortcut icon" href="faviconhis.ico">
+    <link rel="stylesheet" href="css/estiloboton.css" type="text/css">	  
+	<link rel="stylesheet" type="text/css" href="css/estiloboton.css" title="default" /> 
+    <link rel="alternate stylesheet" type="text/css" href="css/eazul.css" title="cod8" />
+	<link rel="alternate stylesheet" type="text/css" href="css/erojo.css" title="cod9" />
+	<link rel="alternate stylesheet" type="text/css" href="css/everde.css" title="cod10" />
+    <link rel="alternate stylesheet" type="text/css" href="css/enegro.css" title="cod11" />	
+	<script type="text/javascript" src="styleswitcher.js"></script>
+<TITLE> Juego del Gato </TITLE>
+</HEAD>
+<BODY Link="993300" Alink="Brown" Vlink="CC9933">
+<script language="Javascript">
+document.oncontextmenu = function(){return false}
+</script>
+ <h1> CONHISPRO <BR />
+                       Conocimiento hist&oacute;rico y Programaci&oacute;n				
+	             </h1>   	
+         <Section>  			
+                     <h3> <a href="http://www.conhispro.com">www.conhispro.com</a> </h3>
+         </Section>
+   <article p class="parrafo"> 
+  <header>Elige la gama del color que prefieres</header>
+			<a href="#" onclick="setActiveStyleSheet('default'); return false;"> B&aacute;sico </a> |
+			<a href="#" onclick="setActiveStyleSheet('cod8'); return false;"> Azul </a> |
+			<a href="#" onclick="setActiveStyleSheet('cod9'); return false;"> Rojo </a> |
+			<a href="#" onclick="setActiveStyleSheet('cod10'); return false;"> Verde </a> |
+			<a href="#" onclick="setActiveStyleSheet('cod11'); return false;"> Negro </a>
+         <BR />	<BR />	
+  <header>Elige que juego quieres</header>               
+                  <A Href="index.html" name="Memoria1"> Memoria nivel 1 </A>|
+                  <A Href="Juegosmem2.html" name="Memoria2"> Memoria nivel 2 </A>|
+                  <A Href="Juegosmem3.html" name="Memoria3"> Memoria nivel 3 </A>| 
+                  <A Href="Juegosgato.html" name="Gato"> Gato </A>
+	          <p class="parrafo2">Para empezar otra vez pincha: <BR />                      &nbsp;&nbsp;&nbsp;<A Href="Juegosgato.html" name="Inicio" class="boton_1">&nbsp;Aqu&iacute;&nbsp;</a>
+                  </p>
+               <font face="Comic sans ms" color="Black">		
+                   Nota:Si tiras lejos del &aacute;rea del juego pierdes el tiro y deber&aacute;s empezar nuevamente
+                </font>  	                                             
+   <style>
+Article1 {
+	width:100%;
+	margin:0 auto;
+}
+h1{
+	text-align:center;
+}
+#miCanvas{
+	
+	background:"lemonChiffon" ;	
+}
+</style>
+<script>
+var ctx, canvas;
+var fichas_array = new Array();
+var COLUMNAS = 3;
+var RENGLONES = 3;
+var fichas_X = 0;
+var fichas_O = 0;
+var tiradas = 0;
+var gameOver = false;
+var largo = 120;
+var colorGato = "black";
+var colorCanvas = "green";
+function Ficha(x,y,w,h,i,ren,col){
+	this.x = x;
+	this.y = y;
+	this.w = w;
+	this.h = h;
+	this.i = i;
+	this.ren = ren;
+	this.col = col;
+	this.peso = 0;
+	this.valor = "";
+	this.pinta = pintaFicha;	
+}
+function pintaFicha(valor){
+	this.valor = valor;
+	ctx.font = "bold 100px Arial";
+	ctx.fillStyle = colorGato;
+	ctx.fillText(valor, this.x+30, this.y+100, this.w, this.h);
+}
+function gato(){
+	ctx.fillStyle = colorCanvas;	
+	ctx.strokeStyle = colorGato;
+	ctx.lineWidth = 15;
+	ctx.beginPath();
+	ctx.moveTo(110,20);
+	ctx.lineTo(110,420);
+	ctx.stroke();
+	//
+	ctx.beginPath();
+	ctx.moveTo(235,20);
+	ctx.lineTo(235,420);
+	ctx.stroke();
+	//
+	ctx.beginPath();
+	ctx.moveTo(1,150);
+	ctx.lineTo(340,150);
+	ctx.stroke();
+	//
+	ctx.beginPath();
+	ctx.moveTo(1,290);
+	ctx.lineTo(340,290);
+	ctx.stroke();
+	//
+	fichas_array.push(new Ficha(225,20,largo, largo, 0, 0, 0));
+	fichas_array.push(new Ficha(115,20,largo, largo, 1, 0, 1));
+	fichas_array.push(new Ficha(1,20,largo, largo, 2, 0, 2));
+	//
+	fichas_array.push(new Ficha(225,160,largo, largo, 3, 1, 0));
+	fichas_array.push(new Ficha(115,160,largo, largo, 4, 1, 1));
+	fichas_array.push(new Ficha(1,160,largo, largo, 5, 1, 2));
+	//
+	fichas_array.push(new Ficha(225,300,largo, largo, 6, 2, 0));
+	fichas_array.push(new Ficha(115,300,largo, largo, 7, 2, 1));
+	fichas_array.push(new Ficha(1,300,largo, largo, 8, 2, 2));
+}
+function mensaje(cadena){
+	var lon = (canvas.width-(10*cadena.length))/2;
+	ctx.strokeStyle = "black";
+	ctx.clearRect(53,420,canvas.width,100);
+	ctx.font = "bold 20px Comic Sans ms";
+	ctx.fillText(cadena,lon,470);	
+}
+function ajustar(xx, yy){
+	var posCanvas = canvas.getBoundingClientRect();
+	var x = xx - posCanvas.left;
+	var y = yy - posCanvas.top;
+	return {x:x, y:y}
+}
+function pesoFicha(i, fichas_O, fichas_X){
+	ficha = fichas_array[i];
+	if(ficha.valor==""){
+		if(fichas_O == 2 && fichas_X == 0){
+			ficha.peso += 10;
+		} else if(fichas_O == 0 && fichas_X == 2){
+			ficha.peso += 6;
+		} else if(fichas_O == 1 && fichas_X == 0){
+			ficha.peso += 3;
+		} else {
+			ficha.peso += 1;
+		}
+	} else {
+		ficha.peso = 0;
+	}
+}
+function verificaFin(O,X){
+	var fin = false;
+	if(X==3){
+		fin = true;
+		mensaje("Ganaste");
+	}
+	if(O==3){
+		fin=true;
+		mensaje("Perdiste");
+	}
+	return fin
+}
+function buscaFicha(ren, col){
+	for(var i=0; i<fichas_array.length; i++){
+		ficha = fichas_array[i];
+		if(ficha.ren == ren && ficha.col == col){
+			break
+		}
+	}
+	return ficha;
+}
+function selecciona(e){
+	//Remover el listener
+	canvas.removeEventListener("click",selecciona,false);
+	//
+	var pos = ajustar(e.clientX, e.clientY);
+	var x = pos.x;
+	var y = pos.y;
+	var ficha;
+	for(var i=0; i<fichas_array.length; i++){
+		ficha = fichas_array[i];
+		if((x>ficha.x)&&(	x < ficha.x + ficha.w)&&(y>ficha.y)&&(y<ficha.y+ficha.h)){
+			if(ficha.valor==""){
+				tiradas++;
+				break;
+			}
+		}
+	}
+	if(i<fichas_array.length){
+		//console.log(i);
+		if(ficha.valor==""){
+			ficha.pinta("X");
+			mensaje("Voy a tirar");	
+			setTimeout(tiraMaquina,1000);
+		}
+	}
+}
+function verificaRenglones(calculaPeso){
+	if(gameOver==false){
+		for(i=0; i<RENGLONES; i++){
+			fichas_X = 0;
+			fichas_O = 0;
+			for(j=0; j<COLUMNAS; j++){
+				ficha = buscaFicha(i,j);
+				fichas_X += (ficha.valor=="X"?1:0);
+				fichas_O += (ficha.valor=="O"?1:0);	
+			}
+			console.log("REN: "+i+" X: "+fichas_X+", O: "+fichas_O);
+			if(calculaPeso){
+				for(j=0; j<COLUMNAS; j++){
+					ficha = buscaFicha(i,j);
+					pesoFicha(ficha.i, fichas_O, fichas_X);	
+					console.log("Ficha: "+ficha.i+" peso: "+ficha.peso);
+				}
+			}
+			gameOver = verificaFin(fichas_O, fichas_X);
+			if(gameOver) break;
+		}
+	}
+}
+function verificaColumnas(calculaPeso){
+	if(gameOver==false){
+		for(var j=0; j<COLUMNAS; j++){
+			fichas_X = 0;
+			fichas_O = 0;
+			for(var i=0; i<RENGLONES; i++){
+				ficha = buscaFicha(i,j);
+				fichas_X += (ficha.valor=="X"?1:0);
+				fichas_O += (ficha.valor=="O"?1:0);	
+			}
+			console.log("COL: "+j+" X: "+fichas_X+", O: "+fichas_O);
+			if(calculaPeso){
+				for(i=0; i<RENGLONES; i++){
+					ficha = buscaFicha(i,j);
+					pesoFicha(ficha.i, fichas_O, fichas_X);	
+					console.log("Ficha: "+ficha.i+" peso: "+ficha.peso);
+				}
+			}
+			gameOver = verificaFin(fichas_O, fichas_X);
+			if(gameOver) break;
+		}
+	}
+}
+function verificaDiagonal1(calculaPeso){
+	if(gameOver==false){
+		fichas_X = 0;
+		fichas_O = 0;
+		for(var i=0; i<RENGLONES; i++){
+			ficha = buscaFicha(i,i);
+			fichas_X += (ficha.valor=="X"?1:0);
+			fichas_O += (ficha.valor=="O"?1:0);	
+		}
+		console.log("D1: X: "+fichas_X+", O: "+fichas_O);
+		if(calculaPeso){
+			for(i=0; i<RENGLONES; i++){
+				ficha = buscaFicha(i,i);
+				pesoFicha(ficha.i, fichas_O, fichas_X);	
+				console.log("Ficha: "+ficha.i+" peso: "+ficha.peso);
+			}
+		}
+		gameOver = verificaFin(fichas_O, fichas_X);
+	}
+}
+function verificaDiagonal2(calculaPeso){
+	if(gameOver==false){
+		fichas_X = 0, fichas_O = 0;
+		j = 2;
+		for(var i=0; i<RENGLONES; i++){
+			ficha = buscaFicha(i,j);
+			fichas_X += (ficha.valor=="X"?1:0);
+			fichas_O += (ficha.valor=="O"?1:0);	
+			j--;
+		}
+		console.log("D2: X: "+fichas_X+", O: "+fichas_O);
+		if(calculaPeso){
+			j= 2;
+			for(i=0; i<RENGLONES; i++){
+				ficha = buscaFicha(i,j);
+				pesoFicha(ficha.i, fichas_O, fichas_X);	
+				console.log("Ficha: "+ficha.i+" peso: "+ficha.peso);
+				j--;
+			}
+		}
+		gameOver = verificaFin(fichas_O, fichas_X);
+	}
+}
+function tiraMaquina(){
+	tiradas++;
+	console.log("Tirada numero: "+tiradas);	
+	if(gameOver==false){
+		//Verificar con el peso
+		verificaRenglones(true);
+		verificaColumnas(true);
+		verificaDiagonal1(true);
+		verificaDiagonal2(true);
+		//
+		//Selecciona la mejor jugada
+		//
+		var mejorJugada = 0;
+		for(var i=0; i<fichas_array.length; i++){
+				ficha = fichas_array[i];
+				if(ficha.peso > mejorJugada){
+					mejorJugada = ficha.peso;
+					ii = i;
+				}
+		}
+		//
+		//Realiza la jugada
+		//
+		ficha = fichas_array[ii];
+		ficha.pinta("O");
+		console.log("Mejor jugada :"+ficha.ren+", "+ficha.col+" "+ficha.i);
+		console.log("--------------------------------");
+		//
+		//Verifica la jugada de la maquina
+		//
+		verificaRenglones(false);
+		verificaColumnas(false);
+		verificaDiagonal1(false);
+		verificaDiagonal2(false);
+		//
+		//Verifica fin del juego
+		//
+		if(gameOver==false){
+			if(tiradas<9){
+				canvas.addEventListener("click",selecciona,false);
+				mensaje("Es tu turno");	
+			} else {
+				mensaje("Empate");	
+			}
+		}
+	}
+}
+window.onload = function(){
+	canvas = document.getElementById("miCanvas");
+	if(canvas && canvas.getContext){
+		ctx = canvas.getContext("2d");
+		if(ctx){
+			mensaje("Marca con el mouse");
+			gato();
+			canvas.addEventListener("click",selecciona,false);
+		} else {
+			alert("Error al crear tu contexto");	
+		}
+	}
+}
+</script>
+
+<p class="parrafo1">Juego del Gato</p>
+<canvas id="miCanvas" width="340px" height="500px">
+Tu navegador no soporta CANVAS
+</canvas>
+</Article1>
+             
+      </p>
+    </article>
+<TABLE  p class="parrafo7">
+		<TD width="50%">         
+       		
+<p id="reloj">--:--:--</p>
+<script>
+  function actualizarReloj() {
+    const ahora = new Date();
+    const hora = ahora.toLocaleTimeString('es-MX', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+    document.getElementById('reloj').textContent = hora;
+  }
+
+  actualizarReloj();
+  setInterval(actualizarReloj, 1000);
+</script>
+		</TD>
+		<TD width="50%">
+		 <script type="text/javascript">
+           //<![CDATA[
+           var  today = new Date();
+           var m = today.getMonth() + 1;
+           var mes = (m < 10) ? '0' + m : m;
+           document.write(' '+today.getDate(),'/' +mes,'/'+today.getFullYear());
+            //]]> 
+            </script>
+            <BR />
+		</TD>
+   </p>
+ </TABLE> 
+<hr>
+</body> 
+</html>
